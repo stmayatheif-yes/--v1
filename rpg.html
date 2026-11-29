@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>問道長生錄 - 仙俠放置修仙 RPG</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Google Fonts 思源宋體與楷體風格字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #996515;
+            --ink-bg: #0f131a;
+            --ink-panel: #161c26;
+            --ink-border: #2c3545;
+            --jade-green: #2e8b57;
+            --crimson-red: #b22222;
+        }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: var(--ink-bg);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 10% 90%, rgba(46, 139, 87, 0.06) 0%, transparent 50%);
+            color: #e2e8f0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* 古風金邊與水墨質感卡片 */
+        .xianxia-panel {
+            background: linear-gradient(145deg, rgba(22, 28, 38, 0.95), rgba(15, 19, 26, 0.98));
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(212, 175, 55, 0.05);
+            border-radius: 0.75rem;
+            position: relative;
+        }
+
+        /* 四角古風雕花點綴 */
+        .xianxia-panel::before, .xianxia-panel::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: var(--gold-primary);
+            border-style: solid;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .xianxia-panel::before {
+            top: 4px; left: 4px;
+            border-width: 1px 0 0 1px;
+        }
+        .xianxia-panel::after {
+            bottom: 4px; right: 4px;
+            border-width: 0 1px 1px 0;
+        }
+
+        /* 鎏金漸層文字 */
+        .text-gold-gradient {
+            background: linear-gradient(to bottom, #fff3b0, #d4af37, #996515);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* 古風按鈕 */
+        .btn-gold {
+            background: linear-gradient(180deg, #e6c252 0%, #b8860b 100%);
+            color: #1a1200;
+            font-weight: 700;
+            border: 1px solid #fff3b0;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+            transition: all 0.15s ease;
+        }
+        .btn-gold:hover:not(:disabled) {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+        }
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+        .btn-gold:disabled {
+            background: #2d3748;
+            color: #718096;
+            border-color: #4a5568;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-jade {
+            background: linear-gradient(180deg, #38a169 0%, #22543d 100%);
+            color: #f0fff4;
+            font-weight: 700;
+            border: 1px solid #68d391;
+            box-shadow: 0 2px 10px rgba(56, 161, 105, 0.3);
+            transition: all 0.15s ease;
+        }
+        .btn-jade:hover:not(:disabled) {
+            filter: brightness(1.12);
+        }
+        .btn-jade:disabled {
+            background: #2d3748;
+            color: #718096;
+            border-color: #4a5568;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-crimson {
+            background: linear-gradient(180deg, #e53e3e 0%, #9b2c2c 100%);
+            color: #fff5f5;
+            font-weight: 700;
+            border: 1px solid #feb2b2;
+            box-shadow: 0 2px 12px rgba(229, 62, 62, 0.4);
+            animation: pulse-crimson 2s infinite;
+        }
+
+        @keyframes pulse-crimson {
+            0%, 100% { box-shadow: 0 0 8px rgba(229, 62, 62, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(229, 62, 62, 0.85); }
+        }
+
+        /* 打坐法陣旋轉動畫 */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spin-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 24s linear infinite;
+        }
+        .animate-spin-reverse {
+            animation: spin-reverse 18s linear infinite;
+        }
+
+        /* 漂浮文字特效 */
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-45px) scale(1.15); }
+        }
+        .floating-text {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 0.9s ease-out forwards;
+            font-weight: bold;
+            z-index: 50;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #0f131a; }
+        ::-webkit-scrollbar-thumb { background: #4a5568; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-16 sm:pb-4">
+
+    <!-- 頂部角色資訊與資源欄 -->
+    <header class="sticky top-0 z-30 bg-[#0d1117]/95 backdrop-blur-md border-b border-yellow-600/30 px-3 py-2.5 shadow-lg">
+        <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- 左側：頭像、道號與境界 -->
+            <div class="flex items-center gap-3">
+                <div class="relative w-12 h-12 rounded-full border-2 border-yellow-500 bg-gradient-to-b from-slate-800 to-slate-950 flex items-center justify-center shadow-inner cursor-pointer" onclick="openRenameModal()" title="點擊修改道號">
+                    <i class="fa-solid fa-yin-yang text-2xl text-yellow-400 animate-spin-slow"></i>
+                    <span class="absolute -bottom-1 bg-yellow-700 text-yellow-100 text-[10px] px-1.5 rounded border border-yellow-400 font-bold" id="ui-realm-short">煉氣</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-bold text-base sm:text-lg text-yellow-100 tracking-wide cursor-pointer hover:text-yellow-400" id="ui-player-name" onclick="openRenameModal()">逍遙散人</h1>
+                        <i class="fa-solid fa-pen-to-square text-xs text-slate-400 cursor-pointer" onclick="openRenameModal()"></i>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="text-amber-400 font-semibold" id="ui-realm-full">煉氣期 · 一層</span>
+                        <span class="text-slate-500">|</span>
+                        <span class="text-emerald-400 font-bold"><i class="fa-solid fa-khanda mr-1"></i>戰力 <span id="ui-combat-power">100</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：靈石、元寶與設定 -->
+            <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+                <!-- 靈石 -->
+                <div class="bg-slate-900/90 border border-emerald-700/50 rounded-full px-3 py-1 flex items-center gap-1.5 shadow-inner" title="靈石：用於強化法寶裝備">
+                    <i class="fa-solid fa-gem text-emerald-400 text-xs"></i>
+                    <span class="text-xs sm:text-sm font-bold text-emerald-200" id="ui-stones">0</span>
+                </div>
+                <!-- 元寶 -->
+                <div class="bg-slate-900/90 border border-yellow-600/60 rounded-full px-3 py-1 flex items-center gap-1.5 shadow-inner" title="仙玉元寶：用於仙緣尋訪與購買奇珍">
+                    <i class="fa-solid fa-coins text-yellow-400 text-xs"></i>
+                    <span class="text-xs sm:text-sm font-bold text-yellow-300" id="ui-ingots">100</span>
+                </div>
+                <!-- 每日簽到 / 禮包 -->
+                <button onclick="claimGift()" id="btn-gift" class="bg-amber-900/60 hover:bg-amber-800 border border-yellow-500/50 text-yellow-200 rounded-full w-8 h-8 flex items-center justify-center relative transition" title="領取仙緣補給">
+                    <i class="fa-solid fa-gift text-xs"></i>
+                    <span id="gift-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></span>
+                </button>
+                <!-- 存檔設定按鈕 -->
+                <button onclick="openSaveModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 rounded-full w-8 h-8 flex items-center justify-center transition" title="天道印記 (存檔管理)">
+                    <i class="fa-solid fa-gear text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 (根據分頁切換) -->
+    <main class="flex-1 max-w-4xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-4">
+
+        <!-- 桌面版頂部導航分頁 -->
+        <nav class="hidden sm:grid grid-cols-4 gap-2 bg-slate-900/80 p-1.5 rounded-xl border border-yellow-600/20">
+            <button onclick="switchTab('cultivate')" id="nav-desk-cultivate" class="nav-btn py-2.5 rounded-lg font-bold text-sm flex items-center justify-center gap-2 bg-yellow-600/20 text-yellow-300 border border-yellow-500/40 transition">
+                <i class="fa-solid fa-om"></i> 洞府修煉
+            </button>
+            <button onclick="switchTab('trial')" id="nav-desk-trial" class="nav-btn py-2.5 rounded-lg font-bold text-sm flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-dragon"></i> 秘境試煉
+            </button>
+            <button onclick="switchTab('gear')" id="nav-desk-gear" class="nav-btn py-2.5 rounded-lg font-bold text-sm flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-shield-halved"></i> 煉器法寶
+            </button>
+            <button onclick="switchTab('pet')" id="nav-desk-pet" class="nav-btn py-2.5 rounded-lg font-bold text-sm flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-feather-pointed"></i> 仙緣靈寵
+            </button>
+        </nav>
+
+        <!-- ==================== 分頁 1：洞府修煉 ==================== -->
+        <section id="tab-cultivate" class="tab-content flex flex-col gap-4">
+            <!-- 修煉主法陣面板 -->
+            <div class="xianxia-panel p-5 sm:p-6 flex flex-col items-center justify-center relative overflow-hidden min-h-[340px]">
+                <!-- 背景靈氣粒子畫布 -->
+                <canvas id="qiCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
+
+                <!-- 靈脈加成資訊 -->
+                <div class="z-10 w-full flex justify-between items-center text-xs sm:text-sm mb-2">
+                    <span class="bg-slate-900/80 border border-slate-700 px-3 py-1 rounded-full text-cyan-300">
+                        <i class="fa-solid fa-wind mr-1"></i>自動聚靈：<strong id="ui-qi-rate">5</strong> 修為/秒
+                    </span>
+                    <span class="bg-slate-900/80 border border-slate-700 px-3 py-1 rounded-full text-amber-300">
+                        <i class="fa-solid fa-hand-sparkles mr-1"></i>打坐吐納：<strong id="ui-click-qi">10</strong> 修為/次
+                    </span>
+                </div>
+
+                <!-- 中央打坐互動法陣 -->
+                <div id="meditate-area" onclick="manualMeditate(event)" class="z-10 relative my-4 w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center cursor-pointer group active:scale-95 transition-transform">
+                    <!-- 外圈八卦陣 SVG -->
+                    <svg class="absolute inset-0 w-full h-full text-yellow-500/30 animate-spin-slow group-hover:text-yellow-400/50 transition-colors" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 4"/>
+                        <circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="1"/>
+                        <polygon points="100,12 176,56 176,144 100,188 24,144 24,56" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                        <polygon points="100,188 176,144 176,56 100,12 24,56 24,144" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(30 100 100)"/>
+                    </svg>
+                    <!-- 內圈靈光 -->
+                    <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-b from-amber-500/20 via-emerald-900/30 to-slate-900 border border-yellow-400/50 flex flex-col items-center justify-center shadow-[0_0_30px_rgba(212,175,55,0.25)] group-hover:shadow-[0_0_45px_rgba(212,175,55,0.5)] transition-all">
+                        <i class="fa-solid fa-person-praying text-4xl sm:text-5xl text-gold-gradient mb-1"></i>
+                        <span class="text-xs text-yellow-200/90 font-semibold tracking-widest">點擊運功</span>
+                    </div>
+                </div>
+
+                <!-- 修為進度條與渡劫突破按鈕 -->
+                <div class="z-10 w-full max-w-md flex flex-col gap-2 mt-1">
+                    <div class="flex justify-between text-xs font-bold">
+                        <span class="text-slate-300">當前修為</span>
+                        <span class="text-cyan-300"><span id="ui-qi-current">0</span> / <span id="ui-qi-max">100</span></span>
+                    </div>
+                    <div class="w-full h-3.5 bg-slate-900 rounded-full overflow-hidden border border-slate-700 p-0.5">
+                        <div id="ui-qi-bar" class="h-full bg-gradient-to-r from-emerald-600 via-teal-400 to-yellow-300 rounded-full transition-all duration-200" style="width: 0%"></div>
+                    </div>
+
+                    <div class="mt-2 flex items-center justify-between gap-3">
+                        <button id="btn-breakthrough" onclick="attemptBreakthrough()" disabled class="w-full py-3 rounded-lg text-sm sm:text-base tracking-wider flex items-center justify-center gap-2 btn-gold">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span id="btn-breakthrough-text">修為尚淺，無法突破</span>
+                        </button>
+                    </div>
+                    <p class="text-center text-[11px] text-slate-400" id="ui-breakthrough-hint">大境界突破需引動九霄雷劫，失敗將損耗部分修為，可使用「渡劫丹」提升成功率。</p>
+                </div>
+            </div>
+
+            <!-- 角色屬性總覽與丹藥輔助 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- 屬性面板 -->
+                <div class="xianxia-panel p-4">
+                    <h2 class="text-sm font-bold text-yellow-400 border-b border-yellow-600/20 pb-2 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-scroll"></i> 仙軀道體屬性
+                    </h2>
+                    <div class="grid grid-cols-2 gap-y-2.5 text-xs sm:text-sm">
+                        <div class="text-slate-400">氣血上限：<span class="text-rose-400 font-bold" id="stat-hp">500</span></div>
+                        <div class="text-slate-400">真元攻擊：<span class="text-amber-400 font-bold" id="stat-atk">35</span></div>
+                        <div class="text-slate-400">護體防禦：<span class="text-sky-400 font-bold" id="stat-def">15</span></div>
+                        <div class="text-slate-400">靈寵加成：<span class="text-purple-400 font-bold" id="stat-pet-bonus">+0%</span></div>
+                    </div>
+                </div>
+
+                <!-- 靈脈與丹藥坊 -->
+                <div class="xianxia-panel p-4 flex flex-col justify-between">
+                    <h2 class="text-sm font-bold text-yellow-400 border-b border-yellow-600/20 pb-2 mb-2 flex items-center justify-between">
+                        <span><i class="fa-solid fa-flask"></i> 洞府靈脈與丹藥</span>
+                        <span class="text-xs text-slate-400">靈脈 Lv.<span id="ui-vein-lv">1</span></span>
+                    </h2>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center justify-between bg-slate-900/70 p-2 rounded border border-slate-800">
+                            <div>
+                                <div class="text-xs font-bold text-emerald-300">升級聚靈陣</div>
+                                <div class="text-[11px] text-slate-400">提升每秒自動修為產出</div>
+                            </div>
+                            <button onclick="upgradeVein()" id="btn-upgrade-vein" class="btn-jade px-3 py-1.5 rounded text-xs">
+                                <i class="fa-solid fa-gem mr-1"></i><span id="cost-vein">50</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between bg-slate-900/70 p-2 rounded border border-slate-800">
+                            <div>
+                                <div class="text-xs font-bold text-amber-300">九轉護心丹 (持有: <span id="ui-pills">0</span>)</div>
+                                <div class="text-[11px] text-slate-400">大境界渡劫成功率 +25%</div>
+                            </div>
+                            <button onclick="buyPill()" class="btn-gold px-3 py-1.5 rounded text-xs">
+                                <i class="fa-solid fa-coins mr-1"></i>50 元寶
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 2：秘境試煉 ==================== -->
+        <section id="tab-trial" class="tab-content hidden flex-col gap-4">
+            <div class="xianxia-panel p-4">
+                <!-- 關卡選擇與資訊 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-yellow-600/20">
+                    <div>
+                        <span class="text-xs text-yellow-500 font-bold">歷練秘境</span>
+                        <h2 class="text-base sm:text-lg font-bold text-yellow-100" id="ui-stage-name">第 1 關 · 迷霧竹林</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeStage(-1)" id="btn-prev-stage" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1.5 rounded text-xs">
+                            <i class="fa-solid fa-chevron-left"></i> 上一關
+                        </button>
+                        <button onclick="changeStage(1)" id="btn-next-stage" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1.5 rounded text-xs">
+                            下一關 <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 動態戰鬥 Canvas 舞台 -->
+                <div class="relative w-full h-56 sm:h-64 bg-slate-950 rounded-lg border border-slate-800 my-3 overflow-hidden">
+                    <canvas id="battleCanvas" class="w-full h-full block"></canvas>
+                    
+                    <!-- 雙方血條覆蓋層 -->
+                    <div class="absolute top-2 left-3 right-3 flex justify-between gap-4 pointer-events-none">
+                        <!-- 玩家血條 -->
+                        <div class="w-2/5 bg-slate-900/85 p-1.5 rounded border border-emerald-500/40">
+                            <div class="flex justify-between text-[11px] font-bold mb-1">
+                                <span class="text-emerald-300" id="battle-player-name">道友</span>
+                                <span class="text-slate-300" id="battle-player-hp-text">500/500</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="battle-player-hp-bar" class="h-full bg-emerald-500 transition-all duration-150" style="width: 100%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 妖獸血條 -->
+                        <div class="w-2/5 bg-slate-900/85 p-1.5 rounded border border-rose-500/40">
+                            <div class="flex justify-between text-[11px] font-bold mb-1">
+                                <span class="text-rose-400" id="battle-enemy-name">青竹蛇妖</span>
+                                <span class="text-slate-300" id="battle-enemy-hp-text">200/200</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="battle-enemy-hp-bar" class="h-full bg-rose-500 transition-all duration-150" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 自動挑戰開關 -->
+                    <div class="absolute bottom-2 right-2">
+                        <label class="flex items-center gap-1.5 bg-slate-900/90 border border-yellow-600/40 px-2.5 py-1 rounded-full text-xs cursor-pointer">
+                            <input type="checkbox" id="chk-auto-advance" checked class="accent-yellow-500">
+                            <span class="text-yellow-200">勝後自動進階</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 關卡掉落預覽與戰鬥日誌 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-slate-900/70 p-3 rounded-lg border border-slate-800">
+                        <div class="text-xs font-bold text-amber-400 mb-1.5"><i class="fa-solid fa-treasure-chest mr-1"></i>秘境掉落獎勵</div>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="bg-emerald-950/80 border border-emerald-700/50 text-emerald-300 px-2 py-1 rounded">
+                                <i class="fa-solid fa-gem mr-1"></i>靈石 +<span id="ui-stage-stones">15</span>
+                            </span>
+                            <span class="bg-yellow-950/80 border border-yellow-700/50 text-yellow-300 px-2 py-1 rounded">
+                                <i class="fa-solid fa-coins mr-1"></i>元寶 +<span id="ui-stage-ingots">2</span> (機率)
+                            </span>
+                            <span class="bg-purple-950/80 border border-purple-700/50 text-purple-300 px-2 py-1 rounded">
+                                <i class="fa-solid fa-sparkles mr-1"></i>淬鍊玄鐵 (有機率提升法寶)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/70 p-3 rounded-lg border border-slate-800 h-24 overflow-y-auto text-xs font-mono space-y-1" id="battle-log">
+                        <div class="text-slate-400">踏入秘境，神識已鎖定妖獸氣息...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 3：煉器法寶 ==================== -->
+        <section id="tab-gear" class="tab-content hidden flex-col gap-4">
+            <div class="xianxia-panel p-4">
+                <div class="flex items-center justify-between border-b border-yellow-600/20 pb-3 mb-4">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-yellow-300"><i class="fa-solid fa-hammer mr-1.5"></i>本命法寶煉製</h2>
+                        <p class="text-xs text-slate-400">消耗靈石淬鍊本命法寶，大幅提升真元攻擊與護體氣血</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400">總法寶共鳴</span>
+                        <div class="text-sm font-bold text-amber-400" id="ui-gear-resonance">凡品初階</div>
+                    </div>
+                </div>
+
+                <!-- 三大核心法寶列表 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="gear-list">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 4：仙緣靈寵 ==================== -->
+        <section id="tab-pet" class="tab-content hidden flex-col gap-4">
+            <!-- 仙緣尋訪卡池 -->
+            <div class="xianxia-panel p-5 text-center relative overflow-hidden">
+                <div class="max-w-lg mx-auto relative z-10">
+                    <span class="inline-block bg-yellow-900/50 border border-yellow-500/40 text-yellow-300 text-xs px-3 py-0.5 rounded-full mb-2">
+                        上古仙山 · 靈獸秘境
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-black text-gold-gradient mb-1">仙緣尋訪 · 締結靈契</h2>
+                    <p class="text-xs text-slate-300 mb-4">消耗元寶召喚山海異獸與上古仙侶，獲得永久全屬性戰力百分比加成！</p>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="summonPet(1)" class="btn-jade px-5 py-2.5 rounded-lg text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-sparkles"></i> 尋訪一次 (<i class="fa-solid fa-coins text-yellow-300"></i> 50)
+                        </button>
+                        <button onclick="summonPet(5)" class="btn-gold px-5 py-2.5 rounded-lg text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-meteor"></i> 五連仙緣 (<i class="fa-solid fa-coins text-amber-900"></i> 220)
+                        </button>
+                    </div>
+                    <div class="mt-2.5 text-[11px] text-slate-400">
+                        機率公示：凡品(55%) · 靈品(30%) · 仙品(12%) · 神品聖獸(3%)
+                    </div>
+                </div>
+            </div>
+
+            <!-- 已結契靈寵圖鑑 -->
+            <div class="xianxia-panel p-4">
+                <div class="flex items-center justify-between border-b border-yellow-600/20 pb-2 mb-3">
+                    <h3 class="text-sm font-bold text-yellow-300"><i class="fa-solid fa-paw mr-1.5"></i>已結契靈寵與仙侶</h3>
+                    <span class="text-xs text-purple-300 font-bold">總戰力增幅：<span id="ui-pet-total-bonus">+0%</span></span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3" id="pet-grid">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 手機版底部固定導航欄 -->
+    <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0d1117]/95 backdrop-blur-md border-t border-yellow-600/30 grid grid-cols-4 py-1.5 px-1">
+        <button onclick="switchTab('cultivate')" id="nav-mob-cultivate" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-yellow-400">
+            <i class="fa-solid fa-om text-lg"></i>
+            <span class="text-[11px] font-bold mt-0.5">修煉</span>
+        </button>
+        <button onclick="switchTab('trial')" id="nav-mob-trial" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-400">
+            <i class="fa-solid fa-dragon text-lg"></i>
+            <span class="text-[11px] font-bold mt-0.5">試煉</span>
+        </button>
+        <button onclick="switchTab('gear')" id="nav-mob-gear" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-400">
+            <i class="fa-solid fa-shield-halved text-lg"></i>
+            <span class="text-[11px] font-bold mt-0.5">法寶</span>
+        </button>
+        <button onclick="switchTab('pet')" id="nav-mob-pet" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-400">
+            <i class="fa-solid fa-feather-pointed text-lg"></i>
+            <span class="text-[11px] font-bold mt-0.5">仙緣</span>
+        </button>
+    </nav>
+
+    <!-- ==================== 彈窗系統 (不使用原生 alert) ==================== -->
+    
+    <!-- 1. 通用訊息提示 Toast -->
+    <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-11/12 max-w-sm"></div>
+
+    <!-- 2. 修改道號彈窗 -->
+    <div id="modal-rename" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4">
+        <div class="xianxia-panel p-5 w-full max-w-sm">
+            <h3 class="text-base font-bold text-yellow-300 mb-3"><i class="fa-solid fa-signature mr-1.5"></i>重定仙籍道號</h3>
+            <input type="text" id="input-player-name" maxlength="10" placeholder="請輸入道號 (最多10字)" class="w-full bg-slate-900 border border-yellow-600/50 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-yellow-400 mb-4">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('modal-rename')" class="px-4 py-1.5 rounded bg-slate-800 text-slate-300 text-xs">取消</button>
+                <button onclick="savePlayerName()" class="btn-gold px-4 py-1.5 rounded text-xs">確定修改</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 抽卡結果展示彈窗 -->
+    <div id="modal-gacha" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4">
+        <div class="xianxia-panel p-5 w-full max-w-md text-center">
+            <h3 class="text-lg font-black text-gold-gradient mb-1">仙緣感應 · 靈契締結</h3>
+            <p class="text-xs text-slate-400 mb-4">恭喜道友獲得以下靈寵仙緣！</p>
+            <div id="gacha-results" class="grid grid-cols-1 gap-2.5 max-h-72 overflow-y-auto mb-4 text-left"></div>
+            <button onclick="closeModal('modal-gacha')" class="btn-gold w-full py-2.5 rounded-lg text-sm">收入靈獸袋</button>
+        </div>
+    </div>
+
+    <!-- 4. 存檔與匯出匯入彈窗 -->
+    <div id="modal-save" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4">
+        <div class="xianxia-panel p-5 w-full max-w-md">
+            <div class="flex justify-between items-center border-b border-yellow-600/20 pb-2 mb-3">
+                <h3 class="text-base font-bold text-yellow-300"><i class="fa-solid fa-book-journal-whills mr-1.5"></i>天道印記 (存檔管理)</h3>
+                <button onclick="closeModal('modal-save')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-slate-300 mb-3">遊戲每 10 秒自動儲存於瀏覽器本機。您亦可複製存檔密文備份，或貼上密文跨裝置繼承修為。</p>
+            
+            <textarea id="save-code-box" rows="3" placeholder="點擊下方「產生存檔密文」或在此貼上存檔密文..." class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-xs text-emerald-300 font-mono focus:outline-none focus:border-yellow-500 mb-3"></textarea>
+            
+            <div class="grid grid-cols-2 gap-2 mb-3">
+                <button onclick="exportSaveCode()" class="btn-jade py-2 rounded text-xs"><i class="fa-solid fa-copy mr-1"></i>產生並複製密文</button>
+                <button onclick="importSaveCode()" class="btn-gold py-2 rounded text-xs"><i class="fa-solid fa-file-import mr-1"></i>匯入密文覆蓋</button>
+            </div>
+
+            <div class="border-t border-slate-800 pt-3 flex justify-between items-center">
+                <span class="text-[11px] text-slate-500">上次自動存檔：<span id="last-save-time">剛剛</span></span>
+                <button onclick="confirmResetGame()" id="btn-reset-game" class="text-xs text-rose-400 hover:text-rose-300 underline">兵解重修 (清除存檔)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 核心遊戲邏輯腳本 ==================== -->
+    <script>
+        /**
+         * 《問道長生錄》核心資料結構與遊戲狀態
+         */
+        const SAVE_KEY = 'wendao_changsheng_save_v1';
+
+        // 境界配置表 (每大境界分 9 層)
+        const REALMS = [
+            { name: '煉氣期', short: '煉氣', baseQi: 100, mult: 1.35, statMult: 1.0, isMajor: false },
+            { name: '築基期', short: '築基', baseQi: 1800, mult: 1.40, statMult: 2.2, isMajor: true },
+            { name: '金丹期', short: '金丹', baseQi: 35000, mult: 1.45, statMult: 5.0, isMajor: true },
+            { name: '元嬰期', short: '元嬰', baseQi: 750000, mult: 1.50, statMult: 12.0, isMajor: true },
+            { name: '化神期', short: '化神', baseQi: 18000000, mult: 1.55, statMult: 30.0, isMajor: true },
+            { name: '煉虛期', short: '煉虛', baseQi: 450000000, mult: 1.60, statMult: 75.0, isMajor: true },
+            { name: '合體期', short: '合體', baseQi: 12000000000, mult: 1.65, statMult: 190.0, isMajor: true },
+            { name: '大乘期', short: '大乘', baseQi: 350000000000, mult: 1.70, statMult: 500.0, isMajor: true },
+            { name: '渡劫真仙', short: '真仙', baseQi: 9999999999999, mult: 1.80, statMult: 1500.0, isMajor: true }
+        ];
+
+        const LAYER_NAMES = ['一層', '二層', '三層', '四層', '五層', '六層', '七層', '八層', '九層圓滿'];
+
+        // 法寶基礎配置
+        const GEAR_CONFIG = [
+            { id: 'weapon', name: '青鋒古劍', icon: 'fa-khanda', color: 'text-amber-400', desc: '提升真元攻擊力', baseCost: 30, costMult: 1.28, baseVal: 12, valStep: 8 },
+            { id: 'armor', name: '玄武道袍', icon: 'fa-shirt', color: 'text-emerald-400', desc: '提升護體氣血上限', baseCost: 30, costMult: 1.28, baseVal: 120, valStep: 85 },
+            { id: 'relic', name: '太極八卦鏡', icon: 'fa-yin-yang', color: 'text-sky-400', desc: '提升護體防禦與修煉速度', baseCost: 45, costMult: 1.32, baseVal: 6, valStep: 5 }
+        ];
+
+        // 靈寵與仙侶卡池配置
+        const PET_POOL = [
+            { id: 'p1', name: '靈溪白兔', rarity: '凡品', color: 'text-slate-300', border: 'border-slate-600', icon: 'fa-rabbit', bonus: 5, weight: 20 },
+            { id: 'p2', name: '赤羽靈雀', rarity: '凡品', color: 'text-slate-300', border: 'border-slate-600', icon: 'fa-dove', bonus: 6, weight: 20 },
+            { id: 'p3', name: '玄甲靈龜', rarity: '凡品', color: 'text-slate-300', border: 'border-slate-600', icon: 'fa-shield', bonus: 7, weight: 15 },
+            { id: 'p4', name: '青丘九尾狐', rarity: '靈品', color: 'text-emerald-400', border: 'border-emerald-500/60', icon: 'fa-fox', bonus: 15, weight: 15 },
+            { id: 'p5', name: '寒潭冰蛟', rarity: '靈品', color: 'text-emerald-400', border: 'border-emerald-500/60', icon: 'fa-water', bonus: 18, weight: 15 },
+            { id: 'p6', name: '紫電麒麟', rarity: '仙品', color: 'text-purple-400', border: 'border-purple-500/70', icon: 'fa-horse-head', bonus: 40, weight: 6 },
+            { id: 'p7', name: '廣寒仙子·嫦娥', rarity: '仙品', color: 'text-purple-400', border: 'border-purple-500/70', icon: 'fa-moon', bonus: 45, weight: 6 },
+            { id: 'p8', name: '太古應龍', rarity: '神品', color: 'text-amber-400', border: 'border-yellow-400', icon: 'fa-dragon', bonus: 120, weight: 1.5 },
+            { id: 'p9', name: '九天玄女', rarity: '神品', color: 'text-amber-400', border: 'border-yellow-400', icon: 'fa-crown', bonus: 150, weight: 1.5 }
+        ];
+
+        // 試煉妖獸名稱庫
+        const MONSTER_NAMES = [
+            '迷霧竹林 · 青竹蛇妖', '黑風山澗 · 嘯月狼王', '幽冥沼澤 · 腐骨鱷精',
+            '烈焰火山 · 赤炎火鴉', '萬年冰窟 · 玄冰雪猿', '落雷峽谷 · 紫電雷鷹',
+            '上古劍塚 · 殘魂劍靈', '九幽魔淵 · 煉獄魔將', '天外仙域 · 墮落仙君'
+        ];
+
+        // 預設初始存檔狀態
+        let gameState = {
+            name: '逍遙散人',
+            realmIdx: 0,      // 0 = 煉氣期
+            layerIdx: 0,      // 0 = 一層 (0~8)
+            qi: 0,
+            stones: 60,
+            ingots: 150,
+            veinLv: 1,
+            pills: 1,
+            gear: {
+                weapon: 1,
+                armor: 1,
+                relic: 1
+            },
+            pets: {},         // { p1: count, ... }
+            stage: 1,         // 當前挑戰關卡
+            maxStage: 1,      // 最高解鎖關卡
+            lastGiftTime: 0,
+            resetConfirm: false
+        };
+
+        // 戰鬥即時狀態
+        let battleState = {
+            playerHp: 500,
+            playerMaxHp: 500,
+            enemyName: '',
+            enemyHp: 200,
+            enemyMaxHp: 200,
+            enemyAtk: 15,
+            enemyDef: 5,
+            turnTimer: 0,
+            playerAnimX: 0,
+            enemyAnimX: 0,
+            particles: []
+        };
+
+        // 數字格式化 (萬、億、兆)
+        function formatNum(num) {
+            if (num < 10000) return Math.floor(num).toLocaleString();
+            if (num < 100000000) return (num / 10000).toFixed(2) + '萬';
+            if (num < 1000000000000) return (num / 100000000).toFixed(2) + '億';
+            return (num / 1000000000000).toFixed(2) + '兆';
+        }
+
+        // ==================== 屬性與數值計算 ====================
+        function getRequiredQi() {
+            const r = REALMS[gameState.realmIdx] || REALMS[REALMS.length - 1];
+            return Math.floor(r.baseQi * Math.pow(r.mult, gameState.layerIdx));
+        }
+
+        function getPetBonusPercent() {
+            let total = 0;
+            for (const [petId, count] of Object.entries(gameState.pets)) {
+                const pet = PET_POOL.find(p => p.id === petId);
+                if (pet && count > 0) {
+                    // 擁有第一隻獲得完整加成，重複獲得每隻額外提供 20% 升星加成
+                    total += pet.bonus * (1 + (count - 1) * 0.2);
+                }
+            }
+            return Math.round(total);
+        }
+
+        function getPlayerStats() {
+            const r = REALMS[gameState.realmIdx];
+            const realmFactor = r.statMult * (1 + gameState.layerIdx * 0.18);
+            const petMult = 1 + (getPetBonusPercent() / 100);
+
+            const weaponVal = GEAR_CONFIG[0].baseVal + (gameState.gear.weapon - 1) * GEAR_CONFIG[0].valStep;
+            const armorVal = GEAR_CONFIG[1].baseVal + (gameState.gear.armor - 1) * GEAR_CONFIG[1].valStep;
+            const relicVal = GEAR_CONFIG[2].baseVal + (gameState.gear.relic - 1) * GEAR_CONFIG[2].valStep;
+
+            const atk = Math.floor((25 + weaponVal) * realmFactor * petMult);
+            const maxHp = Math.floor((400 + armorVal) * realmFactor * petMult);
+            const def = Math.floor((10 + relicVal) * realmFactor * petMult);
+            const combatPower = Math.floor(atk * 2.5 + maxHp * 0.4 + def * 3);
+
+            // 修煉速度計算
+            const qiPerSec = Math.floor((5 + gameState.veinLv * 4 + gameState.gear.relic * 2) * (1 + gameState.realmIdx * 0.6));
+            const qiPerClick = Math.floor(qiPerSec * 1.5 + 5);
+
+            return { atk, maxHp, def, combatPower, qiPerSec, qiPerClick };
+        }
+
+        // ==================== 修煉與境界突破 ====================
+        function manualMeditate(event) {
+            const stats = getPlayerStats();
+            gameState.qi += stats.qiPerClick;
+            
+            // 產生漂浮數字特效
+            if (event) {
+                const rect = event.currentTarget.getBoundingClientRect();
+                const x = event.clientX - rect.left + (Math.random() * 40 - 20);
+                const y = event.clientY - rect.top - 10;
+                spawnFloatingText(event.currentTarget, `+${formatNum(stats.qiPerClick)} 修為`, x, y, '#6ee7b7');
+            }
+            updateUI();
+        }
+
+        function spawnFloatingText(container, text, x, y, color) {
+            const el = document.createElement('div');
+            el.className = 'floating-text text-xs sm:text-sm';
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.style.color = color;
+            el.innerText = text;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 900);
+        }
+
+        function attemptBreakthrough() {
+            const reqQi = getRequiredQi();
+            if (gameState.qi < reqQi) return;
+
+            const isMajorBreakthrough = (gameState.layerIdx === 8); // 9層圓滿突破到大境界
+            
+            if (isMajorBreakthrough) {
+                if (gameState.realmIdx >= REALMS.length - 1) {
+                    showToast('道友已臻至真仙之境，俯瞰萬古長河！', 'gold');
+                    return;
+                }
+                // 計算渡劫成功率 (基礎 65% + 每顆護心丹 25%)
+                let successRate = 0.65;
+                let usedPill = false;
+                if (gameState.pills > 0) {
+                    gameState.pills--;
+                    successRate += 0.25;
+                    usedPill = true;
+                }
+
+                if (Math.random() <= successRate) {
+                    gameState.qi -= reqQi;
+                    gameState.realmIdx++;
+                    gameState.layerIdx = 0;
+                    gameState.ingots += 30; // 大境界突破贈送元寶
+                    showToast(`九霄雷劫已過！成功晉升【${REALMS[gameState.realmIdx].name}】，獲贈 30 元寶！`, 'gold');
+                    resetBattleForCurrentStage();
+                } else {
+                    // 渡劫失敗損耗 30% 當前修為
+                    const lost = Math.floor(reqQi * 0.3);
+                    gameState.qi = Math.max(0, gameState.qi - lost);
+                    showToast(`渡劫失敗！天雷反噬損耗 ${formatNum(lost)} 修為${usedPill ? '（護心丹已消耗）' : ''}`, 'error');
+                }
+            } else {
+                // 小境界突破 100% 成功
+                gameState.qi -= reqQi;
+                gameState.layerIdx++;
+                showToast(`靈氣貫通周天，突破至【${REALMS[gameState.realmIdx].name} · ${LAYER_NAMES[gameState.layerIdx]}】！`, 'success');
+                resetBattleForCurrentStage();
+            }
+            updateUI();
+        }
+
+        function upgradeVein() {
+            const cost = Math.floor(50 * Math.pow(1.35, gameState.veinLv - 1));
+            if (gameState.stones < cost) {
+                showToast('靈石不足，請前往秘境試煉斬妖獲取！', 'error');
+                return;
+            }
+            gameState.stones -= cost;
+            gameState.veinLv++;
+            showToast(`聚靈陣升至 Lv.${gameState.veinLv}，靈氣更加濃郁！`, 'success');
+            updateUI();
+        }
+
+        function buyPill() {
+            if (gameState.ingots < 50) {
+                showToast('元寶不足 50，無法購買九轉護心丹！', 'error');
+                return;
+            }
+            gameState.ingots -= 50;
+            gameState.pills++;
+            showToast('成功煉製【九轉護心丹】x1！', 'gold');
+            updateUI();
+        }
+
+        // ==================== 煉器法寶系統 ====================
+        function renderGearPanel() {
+            const container = document.getElementById('gear-list');
+            container.innerHTML = '';
+
+            let totalLv = 0;
+            GEAR_CONFIG.forEach(item => {
+                const lv = gameState.gear[item.id];
+                totalLv += lv;
+                const cost = Math.floor(item.baseCost * Math.pow(item.costMult, lv - 1));
+                const currentVal = item.baseVal + (lv - 1) * item.valStep;
+                const nextVal = currentVal + item.valStep;
+                const canAfford = gameState.stones >= cost;
+
+                const card = document.createElement('div');
+                card.className = 'bg-slate-900/80 border border-slate-700/80 rounded-lg p-3.5 flex flex-col justify-between gap-3';
+                card.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-lg bg-slate-950 border border-yellow-600/40 flex items-center justify-center text-xl ${item.color}">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-slate-100">${item.name} <span class="text-xs text-amber-400">+${lv}</span></div>
+                            <div class="text-[11px] text-slate-400">${item.desc}</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/70 rounded p-2 text-xs flex justify-between items-center">
+                        <span class="text-slate-400">基礎加成</span>
+                        <span class="text-emerald-300 font-bold">${currentVal} <i class="fa-solid fa-arrow-right text-[10px] text-slate-500 mx-1"></i> ${nextVal}</span>
+                    </div>
+                    <button onclick="upgradeGear('${item.id}')" ${canAfford ? '' : 'disabled'} class="btn-jade w-full py-2 rounded text-xs flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-hammer"></i> 淬鍊 (<i class="fa-solid fa-gem text-emerald-200"></i> ${formatNum(cost)})
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+
+            // 更新共鳴稱號
+            const resEl = document.getElementById('ui-gear-resonance');
+            if (totalLv >= 100) resEl.innerText = '混沌至寶 · 器靈覺醒';
+            else if (totalLv >= 50) resEl.innerText = '先天靈寶 · 寶光沖霄';
+            else if (totalLv >= 20) resEl.innerText = '後天法寶 · 靈韻初成';
+            else resEl.innerText = '凡品法器 · 尚待淬鍊';
+        }
+
+        function upgradeGear(gearId) {
+            const cfg = GEAR_CONFIG.find(g => g.id === gearId);
+            const lv = gameState.gear[gearId];
+            const cost = Math.floor(cfg.baseCost * Math.pow(cfg.costMult, lv - 1));
+            if (gameState.stones < cost) return;
+
+            gameState.stones -= cost;
+            gameState.gear[gearId]++;
+            showToast(`【${cfg.name}】淬鍊成功，品階提升至 +${gameState.gear[gearId]}！`, 'success');
+            resetBattleForCurrentStage();
+            updateUI();
+        }
+
+        // ==================== 仙緣靈寵抽卡系統 ====================
+        function summonPet(times) {
+            const cost = times === 1 ? 50 : 220;
+            if (gameState.ingots < cost) {
+                showToast(`元寶不足 ${cost}，可透過秘境試煉或境界突破獲取！`, 'error');
+                return;
+            }
+            gameState.ingots -= cost;
+
+            const totalWeight = PET_POOL.reduce((sum, p) => sum + p.weight, 0);
+            const results = [];
+
+            for (let i = 0; i < times; i++) {
+                let rand = Math.random() * totalWeight;
+                let selected = PET_POOL[0];
+                for (const pet of PET_POOL) {
+                    if (rand < pet.weight) {
+                        selected = pet;
+                        break;
+                    }
+                    rand -= pet.weight;
+                }
+                const isNew = !gameState.pets[selected.id];
+                gameState.pets[selected.id] = (gameState.pets[selected.id] || 0) + 1;
+                results.push({ pet: selected, isNew });
+            }
+
+            // 顯示抽卡結果彈窗
+            const resBox = document.getElementById('gacha-results');
+            resBox.innerHTML = results.map(r => `
+                <div class="bg-slate-900 border ${r.pet.border} rounded-lg p-2.5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-950 flex items-center justify-center text-lg ${r.pet.color}">
+                            <i class="fa-solid ${r.pet.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm ${r.pet.color}">[${r.pet.rarity}] ${r.pet.name}</div>
+                            <div class="text-xs text-slate-400">全屬性戰力 +${r.pet.bonus}%</div>
+                        </div>
+                    </div>
+                    <span class="text-xs px-2 py-0.5 rounded ${r.isNew ? 'bg-amber-600 text-white font-bold' : 'bg-slate-800 text-slate-300'}">
+                        ${r.isNew ? '新結契' : '升星碎片'}
+                    </span>
+                </div>
+            `).join('');
+
+            openModal('modal-gacha');
+            updateUI();
+        }
+
+        function renderPetGrid() {
+            const grid = document.getElementById('pet-grid');
+            grid.innerHTML = '';
+
+            PET_POOL.forEach(pet => {
+                const count = gameState.pets[pet.id] || 0;
+                const unlocked = count > 0;
+                const bonusVal = unlocked ? Math.round(pet.bonus * (1 + (count - 1) * 0.2)) : pet.bonus;
+
+                const card = document.createElement('div');
+                card.className = `rounded-lg p-3 border text-center transition ${unlocked ? `bg-slate-900/90 ${pet.border}` : 'bg-slate-950/60 border-slate-800 opacity-50'}`;
+                card.innerHTML = `
+                    <div class="text-[10px] font-bold ${pet.color} mb-1">【${pet.rarity}】</div>
+                    <div class="w-11 h-11 mx-auto rounded-full bg-slate-950 border border-slate-700 flex items-center justify-center text-xl ${pet.color} mb-1.5">
+                        <i class="fa-solid ${pet.icon}"></i>
+                    </div>
+                    <div class="font-bold text-xs text-slate-200 truncate">${pet.name}</div>
+                    <div class="text-[11px] text-purple-300 mt-0.5">戰力 +${bonusVal}%</div>
+                    <div class="text-[10px] text-slate-400 mt-1">${unlocked ? `已結契 (${count}星)` : '未尋得仙緣'}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ==================== 秘境試煉與 Canvas 戰鬥系統 ====================
+        function getStageData(stageNum) {
+            const nameIdx = Math.min(MONSTER_NAMES.length - 1, Math.floor((stageNum - 1) / 3));
+            const baseName = MONSTER_NAMES[nameIdx];
+            const scale = Math.pow(1.22, stageNum - 1);
+            return {
+                name: `第 ${stageNum} 關 · ${baseName}`,
+                enemyName: baseName.split(' · ')[1] || '秘境妖獸',
+                enemyMaxHp: Math.floor(180 * scale),
+                enemyAtk: Math.floor(14 * scale),
+                enemyDef: Math.floor(4 * scale),
+                rewardStones: Math.floor(15 * Math.pow(1.15, stageNum - 1)),
+                rewardIngots: stageNum % 5 === 0 ? 5 : 2
+            };
+        }
+
+        function resetBattleForCurrentStage() {
+            const stats = getPlayerStats();
+            const stageData = getStageData(gameState.stage);
+            battleState.playerMaxHp = stats.maxHp;
+            battleState.playerHp = stats.maxHp;
+            battleState.enemyName = stageData.enemyName;
+            battleState.enemyMaxHp = stageData.enemyMaxHp;
+            battleState.enemyHp = stageData.enemyMaxHp;
+            battleState.enemyAtk = stageData.enemyAtk;
+            battleState.enemyDef = stageData.enemyDef;
+            updateBattleUI();
+        }
+
+        function changeStage(delta) {
+            const target = gameState.stage + delta;
+            if (target < 1 || target > gameState.maxStage) return;
+            gameState.stage = target;
+            resetBattleForCurrentStage();
+            addBattleLog(`切換歷練區域至【第 ${gameState.stage} 關】`, 'text-yellow-300');
+            updateUI();
+        }
+
+        function addBattleLog(msg, colorClass = 'text-slate-300') {
+            const logBox = document.getElementById('battle-log');
+            const line = document.createElement('div');
+            line.className = colorClass;
+            line.innerText = `> ${msg}`;
+            logBox.appendChild(line);
+            if (logBox.children.length > 25) {
+                logBox.removeChild(logBox.firstChild);
+            }
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        function stepBattleTurn() {
+            const stats = getPlayerStats();
+            const stageData = getStageData(gameState.stage);
+
+            // 玩家攻擊
+            const isCrit = Math.random() < 0.2;
+            let dmgToEnemy = Math.max(1, Math.floor((stats.atk - battleState.enemyDef * 0.5) * (isCrit ? 1.8 : 1)));
+            battleState.enemyHp = Math.max(0, battleState.enemyHp - dmgToEnemy);
+            battleState.playerAnimX = 25;
+            spawnBattleHitParticle(true, `${isCrit ? '暴擊! ' : ''}-${formatNum(dmgToEnemy)}`, isCrit ? '#fbbf24' : '#34d399');
+
+            if (battleState.enemyHp <= 0) {
+                // 擊敗妖獸
+                gameState.stones += stageData.rewardStones;
+                let ingotMsg = '';
+                if (Math.random() < 0.35 || gameState.stage % 5 === 0) {
+                    gameState.ingots += stageData.rewardIngots;
+                    ingotMsg = `、元寶 +${stageData.rewardIngots}`;
+                }
+                addBattleLog(`斬殺【${battleState.enemyName}】！獲得靈石 +${formatNum(stageData.rewardStones)}${ingotMsg}`, 'text-emerald-400');
+
+                // 解鎖下一關
+                if (gameState.stage === gameState.maxStage) {
+                    gameState.maxStage++;
+                    if (document.getElementById('chk-auto-advance').checked) {
+                        gameState.stage = gameState.maxStage;
+                    }
+                }
+                resetBattleForCurrentStage();
+                updateUI();
+                return;
+            }
+
+            // 妖獸反擊
+            let dmgToPlayer = Math.max(1, Math.floor(battleState.enemyAtk - stats.def * 0.6));
+            battleState.playerHp = Math.max(0, battleState.playerHp - dmgToPlayer);
+            battleState.enemyAnimX = -25;
+            spawnBattleHitParticle(false, `-${formatNum(dmgToPlayer)}`, '#f87171');
+
+            if (battleState.playerHp <= 0) {
+                addBattleLog(`氣血耗盡，退出戰圈調息重整...`, 'text-rose-400');
+                // 若自動進階失敗則退回上一關避免無限死循環
+                if (gameState.stage > 1 && document.getElementById('chk-auto-advance').checked) {
+                    gameState.stage--;
+                    addBattleLog(`妖獸兇猛，暫退至第 ${gameState.stage} 關穩固修為。`, 'text-amber-300');
+                }
+                resetBattleForCurrentStage();
+            }
+
+            updateBattleUI();
+        }
+
+        function updateBattleUI() {
+            const stageData = getStageData(gameState.stage);
+            document.getElementById('ui-stage-name').innerText = stageData.name;
+            document.getElementById('ui-stage-stones').innerText = formatNum(stageData.rewardStones);
+            document.getElementById('ui-stage-ingots').innerText = stageData.rewardIngots;
+
+            document.getElementById('battle-player-name').innerText = gameState.name;
+            document.getElementById('battle-player-hp-text').innerText = `${formatNum(battleState.playerHp)}/${formatNum(battleState.playerMaxHp)}`;
+            document.getElementById('battle-player-hp-bar').style.width = `${(battleState.playerHp / battleState.playerMaxHp) * 100}%`;
+
+            document.getElementById('battle-enemy-name').innerText = battleState.enemyName;
+            document.getElementById('battle-enemy-hp-text').innerText = `${formatNum(battleState.enemyHp)}/${formatNum(battleState.enemyMaxHp)}`;
+            document.getElementById('battle-enemy-hp-bar').style.width = `${(battleState.enemyHp / battleState.enemyMaxHp) * 100}%`;
+
+            document.getElementById('btn-prev-stage').disabled = gameState.stage <= 1;
+            document.getElementById('btn-next-stage').disabled = gameState.stage >= gameState.maxStage;
+        }
+
+        function spawnBattleHitParticle(onEnemy, text, color) {
+            battleState.particles.push({
+                onEnemy,
+                text,
+                color,
+                offsetY: 0,
+                alpha: 1
+            });
+        }
+
+        // ==================== Canvas 視覺動畫渲染 (靈氣粒子 & 戰鬥畫面) ====================
+        function initCanvases() {
+            const qiCanvas = document.getElementById('qiCanvas');
+            const qiCtx = qiCanvas.getContext('2d');
+            const battleCanvas = document.getElementById('battleCanvas');
+            const bCtx = battleCanvas.getContext('2d');
+
+            // 靈氣粒子陣列
+            const qiOrbs = Array.from({ length: 28 }, () => ({
+                x: Math.random(),
+                y: Math.random(),
+                r: Math.random() * 2.5 + 1,
+                speed: Math.random() * 0.003 + 0.001,
+                hue: Math.random() > 0.5 ? 45 : 160
+            }));
+
+            function resizeCanvases() {
+                if (qiCanvas.parentElement) {
+                    qiCanvas.width = qiCanvas.parentElement.clientWidth;
+                    qiCanvas.height = qiCanvas.parentElement.clientHeight;
+                }
+                if (battleCanvas.parentElement) {
+                    battleCanvas.width = battleCanvas.parentElement.clientWidth;
+                    battleCanvas.height = battleCanvas.parentElement.clientHeight;
+                }
+            }
+            window.addEventListener('resize', resizeCanvases);
+            resizeCanvases();
+
+            function renderLoop() {
+                // 1. 渲染洞府聚靈粒子
+                if (qiCanvas.width > 0 && qiCanvas.height > 0) {
+                    qiCtx.clearRect(0, 0, qiCanvas.width, qiCanvas.height);
+                    const cx = qiCanvas.width / 2;
+                    const cy = qiCanvas.height / 2;
+
+                    qiOrbs.forEach(orb => {
+                        const px = orb.x * qiCanvas.width;
+                        const py = orb.y * qiCanvas.height;
+                        // 緩慢向中心法陣匯聚
+                        orb.x += (0.5 - orb.x) * orb.speed * 4;
+                        orb.y += (0.5 - orb.y) * orb.speed * 4;
+                        if (Math.hypot(0.5 - orb.x, 0.5 - orb.y) < 0.05) {
+                            orb.x = Math.random();
+                            orb.y = Math.random();
+                        }
+
+                        qiCtx.beginPath();
+                        qiCtx.arc(px, py, orb.r, 0, Math.PI * 2);
+                        qiCtx.fillStyle = `hsla(${orb.hue}, 85%, 65%, 0.7)`;
+                        qiCtx.fill();
+                    });
+                }
+
+                // 2. 渲染秘境試煉戰鬥畫面
+                if (battleCanvas.width > 0 && battleCanvas.height > 0) {
+                    const w = battleCanvas.width;
+                    const h = battleCanvas.height;
+                    bCtx.clearRect(0, 0, w, h);
+
+                    // 水墨遠山背景
+                    const grad = bCtx.createLinearGradient(0, 0, 0, h);
+                    grad.addColorStop(0, '#090d16');
+                    grad.addColorStop(1, '#16202a');
+                    bCtx.fillStyle = grad;
+                    bCtx.fillRect(0, 0, w, h);
+
+                    // 繪製水墨山巒剪影
+                    bCtx.fillStyle = 'rgba(30, 41, 59, 0.45)';
+                    bCtx.beginPath();
+                    bCtx.moveTo(0, h);
+                    bCtx.lineTo(0, h * 0.6);
+                    bCtx.quadraticCurveTo(w * 0.25, h * 0.35, w * 0.5, h * 0.65);
+                    bCtx.quadraticCurveTo(w * 0.75, h * 0.4, w, h * 0.58);
+                    bCtx.lineTo(w, h);
+                    bCtx.fill();
+
+                    // 地面靈光陣線
+                    bCtx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
+                    bCtx.lineWidth = 1.5;
+                    bCtx.beginPath();
+                    bCtx.moveTo(w * 0.1, h * 0.82);
+                    bCtx.lineTo(w * 0.9, h * 0.82);
+                    bCtx.stroke();
+
+                    // 動畫位移衰減
+                    battleState.playerAnimX *= 0.82;
+                    battleState.enemyAnimX *= 0.82;
+
+                    const px = w * 0.28 + battleState.playerAnimX;
+                    const ex = w * 0.72 + battleState.enemyAnimX;
+                    const groundY = h * 0.72;
+
+                    // 繪製修仙者 (青衫劍氣光影)
+                    bCtx.save();
+                    bCtx.translate(px, groundY);
+                    // 護體金光圈
+                    bCtx.beginPath();
+                    bCtx.arc(0, -15, 26, 0, Math.PI * 2);
+                    bCtx.fillStyle = 'rgba(52, 211, 153, 0.15)';
+                    bCtx.fill();
+                    bCtx.strokeStyle = '#34d399';
+                    bCtx.lineWidth = 2;
+                    bCtx.stroke();
+                    // 飛劍圖騰
+                    bCtx.fillStyle = '#fef08a';
+                    bCtx.font = 'bold 22px "Noto Serif TC"';
+                    bCtx.textAlign = 'center';
+                    bCtx.fillText('仙', 0, -8);
+                    bCtx.restore();
+
+                    // 繪製秘境妖獸 (赤紅妖氣光影)
+                    bCtx.save();
+                    bCtx.translate(ex, groundY);
+                    bCtx.beginPath();
+                    bCtx.arc(0, -15, 30, 0, Math.PI * 2);
+                    bCtx.fillStyle = 'rgba(244, 63, 94, 0.18)';
+                    bCtx.fill();
+                    bCtx.strokeStyle = '#f43f5e';
+                    bCtx.lineWidth = 2;
+                    bCtx.stroke();
+                    bCtx.fillStyle = '#fda4af';
+                    bCtx.font = 'bold 24px "Noto Serif TC"';
+                    bCtx.textAlign = 'center';
+                    bCtx.fillText('妖', 0, -7);
+                    bCtx.restore();
+
+                    // 繪製傷害飄字
+                    for (let i = battleState.particles.length - 1; i >= 0; i--) {
+                        const p = battleState.particles[i];
+                        p.offsetY -= 1.2;
+                        p.alpha -= 0.022;
+                        if (p.alpha <= 0) {
+                            battleState.particles.splice(i, 1);
+                            continue;
+                        }
+                        bCtx.save();
+                        bCtx.globalAlpha = p.alpha;
+                        bCtx.font = 'bold 15px sans-serif';
+                        bCtx.fillStyle = p.color;
+                        bCtx.textAlign = 'center';
+                        bCtx.fillText(p.text, (p.onEnemy ? ex : px), groundY - 45 + p.offsetY);
+                        bCtx.restore();
+                    }
+                }
+
+                requestAnimationFrame(renderLoop);
+            }
+            requestAnimationFrame(renderLoop);
+        }
+
+        // ==================== UI 總更新與分頁控制 ====================
+        function updateUI() {
+            const stats = getPlayerStats();
+            const realm = REALMS[gameState.realmIdx];
+            const reqQi = getRequiredQi();
+
+            // 頂部欄
+            document.getElementById('ui-player-name').innerText = gameState.name;
+            document.getElementById('ui-realm-short').innerText = realm.short;
+            document.getElementById('ui-realm-full').innerText = `${realm.name} · ${LAYER_NAMES[gameState.layerIdx]}`;
+            document.getElementById('ui-combat-power').innerText = formatNum(stats.combatPower);
+            document.getElementById('ui-stones').innerText = formatNum(gameState.stones);
+            document.getElementById('ui-ingots').innerText = formatNum(gameState.ingots);
+
+            // 修煉面板
+            document.getElementById('ui-qi-rate').innerText = formatNum(stats.qiPerSec);
+            document.getElementById('ui-click-qi').innerText = formatNum(stats.qiPerClick);
+            document.getElementById('ui-qi-current').innerText = formatNum(gameState.qi);
+            document.getElementById('ui-qi-max').innerText = formatNum(reqQi);
+
+            const pct = Math.min(100, (gameState.qi / reqQi) * 100);
+            document.getElementById('ui-qi-bar').style.width = `${pct}%`;
+
+            // 突破按鈕狀態
+            const btnBreak = document.getElementById('btn-breakthrough');
+            const btnText = document.getElementById('btn-breakthrough-text');
+            const isMajor = (gameState.layerIdx === 8);
+            if (gameState.qi >= reqQi) {
+                btnBreak.disabled = false;
+                if (isMajor) {
+                    btnBreak.className = 'w-full py-3 rounded-lg text-sm sm:text-base tracking-wider flex items-center justify-center gap-2 btn-crimson';
+                    const rate = Math.min(95, 65 + (gameState.pills > 0 ? 25 : 0));
+                    btnText.innerText = `引動九霄雷劫 · 突破【${REALMS[Math.min(REALMS.length - 1, gameState.realmIdx + 1)].name}】(成功率 ${rate}%)`;
+                } else {
+                    btnBreak.className = 'w-full py-3 rounded-lg text-sm sm:text-base tracking-wider flex items-center justify-center gap-2 btn-gold';
+                    btnText.innerText = `運轉周天 · 突破至${LAYER_NAMES[gameState.layerIdx + 1]}`;
+                }
+            } else {
+                btnBreak.disabled = true;
+                btnBreak.className = 'w-full py-3 rounded-lg text-sm sm:text-base tracking-wider flex items-center justify-center gap-2 btn-gold';
+                btnText.innerText = `修為尚淺 (${Math.floor(pct)}%)`;
+            }
+
+            // 屬性與靈脈
+            document.getElementById('stat-hp').innerText = formatNum(stats.maxHp);
+            document.getElementById('stat-atk').innerText = formatNum(stats.atk);
+            document.getElementById('stat-def').innerText = formatNum(stats.def);
+            const petBonus = getPetBonusPercent();
+            document.getElementById('stat-pet-bonus').innerText = `+${petBonus}%`;
+            document.getElementById('ui-pet-total-bonus').innerText = `+${petBonus}%`;
+
+            document.getElementById('ui-vein-lv').innerText = gameState.veinLv;
+            const veinCost = Math.floor(50 * Math.pow(1.35, gameState.veinLv - 1));
+            document.getElementById('cost-vein').innerText = formatNum(veinCost);
+            document.getElementById('btn-upgrade-vein').disabled = gameState.stones < veinCost;
+            document.getElementById('ui-pills').innerText = gameState.pills;
+
+            // 每日禮包紅點
+            const now = Date.now();
+            const canGift = (now - gameState.lastGiftTime) > 300000; // 每 5 分鐘可領一次仙緣補給
+            document.getElementById('gift-dot').style.display = canGift ? 'block' : 'none';
+
+            renderGearPanel();
+            renderPetGrid();
+            updateBattleUI();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+            const target = document.getElementById(`tab-${tabId}`);
+            target.classList.remove('hidden');
+            target.classList.add('flex');
+
+            // 桌面版分頁樣式
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn py-2.5 rounded-lg font-bold text-sm flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200 transition';
+            });
+            const activeDesk = document.getElementById(`nav-desk-${tabId}`);
+            if (activeDesk) {
+                activeDesk.className = 'nav-btn py-2.5 rounded-lg font-bold text-sm flex items-center justify-center gap-2 bg-yellow-600/20 text-yellow-300 border border-yellow-500/40 transition';
+            }
+
+            // 手機版分頁樣式
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.className = 'mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-400';
+            });
+            const activeMob = document.getElementById(`nav-mob-${tabId}`);
+            if (activeMob) {
+                activeMob.className = 'mob-nav-btn flex flex-col items-center justify-center py-1 text-yellow-400';
+            }
+
+            // 觸發一次 resize 確保切換到試煉分頁時 Canvas 尺寸正確
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        // ==================== 彈窗與自訂提示框 ====================
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            let borderCol = 'border-yellow-500/60 text-yellow-100';
+            if (type === 'success') borderCol = 'border-emerald-500/70 text-emerald-200';
+            if (type === 'error') borderCol = 'border-rose-500/70 text-rose-200';
+
+            toast.className = `bg-slate-900/95 backdrop-blur border ${borderCol} px-4 py-2.5 rounded-lg shadow-xl text-xs sm:text-sm font-bold text-center transition-all duration-300`;
+            toast.innerText = msg;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function openRenameModal() {
+            document.getElementById('input-player-name').value = gameState.name;
+            openModal('modal-rename');
+        }
+
+        function savePlayerName() {
+            const val = document.getElementById('input-player-name').value.trim();
+            if (val) {
+                gameState.name = val;
+                saveGame();
+                updateUI();
+                showToast(`道號已更名為【${val}】！`, 'gold');
+            }
+            closeModal('modal-rename');
+        }
+
+        function claimGift() {
+            const now = Date.now();
+            if ((now - gameState.lastGiftTime) < 300000) {
+                const remain = Math.ceil((300000 - (now - gameState.lastGiftTime)) / 60000);
+                showToast(`仙緣靈泉正在凝聚，請 ${remain} 分鐘後再來領取！`, 'info');
+                return;
+            }
+            gameState.lastGiftTime = now;
+            gameState.ingots += 80;
+            gameState.stones += 100;
+            saveGame();
+            updateUI();
+            showToast('領取宗門仙緣補給：元寶 +80、靈石 +100！', 'gold');
+        }
+
+        // ==================== 存檔與匯出 / 匯入系統 ====================
+        function saveGame() {
+            try {
+                localStorage.setItem(SAVE_KEY, JSON.stringify(gameState));
+                const now = new Date();
+                document.getElementById('last-save-time').innerText = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
+            } catch (e) {
+                console.error('存檔失敗:', e);
+            }
+        }
+
+        function loadGame() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    gameState = { ...gameState, ...parsed };
+                }
+            } catch (e) {
+                console.error('讀取存檔失敗:', e);
+            }
+        }
+
+        function openSaveModal() {
+            gameState.resetConfirm = false;
+            document.getElementById('btn-reset-game').innerText = '兵解重修 (清除存檔)';
+            openModal('modal-save');
+        }
+
+        function exportSaveCode() {
+            try {
+                saveGame();
+                const code = btoa(encodeURIComponent(JSON.stringify(gameState)));
+                const box = document.getElementById('save-code-box');
+                box.value = code;
+                box.select();
+                document.execCommand('copy');
+                showToast('存檔密文已產生並複製到剪貼簿！', 'success');
+            } catch (e) {
+                showToast('產生密文失敗', 'error');
+            }
+        }
+
+        function importSaveCode() {
+            const code = document.getElementById('save-code-box').value.trim();
+            if (!code) {
+                showToast('請先在上方輸入框貼上存檔密文！', 'error');
+                return;
+            }
+            try {
+                const jsonStr = decodeURIComponent(atob(code));
+                const parsed = JSON.parse(jsonStr);
+                if (typeof parsed.qi === 'number' && typeof parsed.realmIdx === 'number') {
+                    gameState = { ...gameState, ...parsed };
+                    saveGame();
+                    resetBattleForCurrentStage();
+                    updateUI();
+                    closeModal('modal-save');
+                    showToast('天道印記感應成功，修為已完整繼承！', 'gold');
+                } else {
+                    throw new Error('格式不符');
+                }
+            } catch (e) {
+                showToast('存檔密文無效或已損毀，請檢查後重試！', 'error');
+            }
+        }
+
+        function confirmResetGame() {
+            const btn = document.getElementById('btn-reset-game');
+            if (!gameState.resetConfirm) {
+                gameState.resetConfirm = true;
+                btn.innerText = '再次點擊確認清空所有修為！';
+                return;
+            }
+            localStorage.removeItem(SAVE_KEY);
+            location.reload();
+        }
+
+        // ==================== 遊戲主迴圈與初始化 ====================
+        window.onload = function () {
+            loadGame();
+            initCanvases();
+            resetBattleForCurrentStage();
+            updateUI();
+
+            // 每秒自動聚靈與自動戰鬥結算
+            setInterval(() => {
+                const stats = getPlayerStats();
+                gameState.qi += stats.qiPerSec;
+                stepBattleTurn();
+                updateUI();
+            }, 1000);
+
+            // 每 10 秒自動存檔
+            setInterval(() => {
+                saveGame();
+            }, 10000);
+        };
+    </script>
+</body>
+</html>
